@@ -1,2 +1,10 @@
 /data/*
 !/data/download_data.py
+
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+.pytest_cache/
