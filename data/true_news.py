@@ -67,6 +67,27 @@ SELECTED_HEADLINES = [
     "The Migration Arrives In Kenya",
     "Mexico Makes A 'Risky'",
     "'Clash Of Clans' Company",
+    # HT21-HT40: added to enlarge the pool, same filters and selection criteria.
+    "A Museum Dedicated To Disgusting Food",
+    "Chinese Space Station, Adrift",
+    "This Is The Man To Blame For The Term",
+    "Ready Or Not, Rockefeller Center",
+    "Canadian Couple Ends Epic Custody Battle",
+    "Diner Appears To Put Hair In Own Food",
+    "Samsung Plant Catches Fire",
+    "A Delaware-Sized Iceberg",
+    "Apple Says Initial Quantities Of iPhone 7 Plus",
+    "Kayaker Films Heart-Stopping Moment",
+    "Astronomers Have Detected Clouds Of Water",
+    "Joey Chestnut Reclaims Top Dog Title",
+    "Hermit Meets 21st Century",
+    "SF Zoo Celebrates Birthday",
+    "This Astronaut Is Going To Run The London Marathon",
+    "Toyota Makes Major Investment In Artificial Intelligence",
+    "Grateful Penguin Always Comes Back",
+    "Netflix Gained 3.6 Million",
+    "Gray Wolf Possibly Spotted In California",
+    "Ash, Dust From 1912 Novarupta",
 ]
 
 PUNCTUATION = {
