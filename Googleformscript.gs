@@ -7,7 +7,7 @@
  * The 32 forms are already filled in below (Form 1 to Form 32).
  
  *
- * SETUP
+ * SETUP guide:
  * 1. Go to https://script.google.com -> "New project", paste this file, click Save.
  * 2. Choose "publishAll" and click Run. Allow the permissions.
  *    The log should show "Form N published" 32 times.
