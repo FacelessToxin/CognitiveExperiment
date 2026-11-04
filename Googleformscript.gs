@@ -1,5 +1,5 @@
 /**
- * ONE link to rule all our existing forms.
+ * ONE link to rule all our existing forms (LOTR reference, lol.)
  *
  * Whoever opens the link is sent to one of our 32 forms randomly:
  * 
