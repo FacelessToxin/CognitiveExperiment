@@ -1,9 +1,13 @@
 /data/*
 !/data/download_data.py
+!/data/responses.csv
+!/data/answer_key.csv
 
 __pycache__/
 *.py[cod]
 .venv/
+.uv-cache/
+.ipynb_checkpoints/
 .env
 .env.*
 !.env.example

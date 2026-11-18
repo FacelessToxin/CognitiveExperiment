@@ -1,0 +1,33 @@
+question_id,title,truth_label,author_label,is_true,author_type
+1,"Archaeo-Tourists Mob Ancient Aztec, Mayan Ruins",REAL,A person,True,human
+2,Dutch Villagers Say Musical Road Has Become Unbearable,REAL,AI language model,True,ai
+3,Toddlers become spherical for winter,FAKE,A person,False,human
+4,"Astronauts Return From Station With Measurably Slower Aging, Study Claims",FAKE,AI language model,False,ai
+5,Student Escapes Wildfire By Bike With 70-Pound Dog In Duffel Bag,REAL,AI language model,True,ai
+6,Satellites Spot Chimpanzees Building Rain Shelters For The First Time,FAKE,AI language model,False,ai
+7,Florida Python Challenge Nets 106 Snakes During Monthlong Hunt,REAL,A person,True,human
+8,Pointless Winner Won't Let £500 Prize Change His Life,FAKE,A person,False,human
+9,Dog Learns To Open Fridge And Hides Snacks Under Owner's Bed,FAKE,AI language model,False,ai
+10,England Players Controversially Allowed To Wear Three Lions,FAKE,A person,False,human
+11,Researchers Warn Right Whales Could Go Extinct After A Deadly Year,REAL,AI language model,True,ai
+12,Spanish Scrapyard Owner Beefs Up Security With Guard Bulls,REAL,A person,True,human
+13,UK Economy Running As Mysteriously As A 1993 Vauxhall Nova,FAKE,A person,False,human
+14,'Harvey The Hurricane Hawk' Hunkers Down With Cabbie During Storm,REAL,A person,True,human
+15,"Swiss Village Opens Glass Walkway Over Alpine Gorge, Longest Of Its Kind",FAKE,AI language model,False,ai
+16,"Burgers Are Now The Most Common Item On British Menus, Survey Finds",REAL,AI language model,True,ai
+17,Sea Turtle Named 'Bank' Dies After Surgery To Remove 915 Coins,REAL,A person,True,human
+18,Mexico Attempts Risky Capture Plan To Save The Vaquita Porpoise,REAL,AI language model,True,ai
+19,"Aldi Goes Fully Organic, Bans Pesticides And Rivals Whole Foods As Healthiest Grocery Store",FAKE,A person,False,human
+20,Penguin That Lived Alone For Years Finally Joins A Colony,FAKE,AI language model,False,ai
+21,"SeaWorld Orlando Ride Stops, Leaving Guests Stranded Until Rescue",REAL,AI language model,True,ai
+22,Survey Finds Most Young Workers Prefer Texting To Phone Calls,FAKE,AI language model,False,ai
+23,"To Save Elephants, New York To Crush Nearly 2 Tons Of Ivory",REAL,A person,True,human
+24,Nearly All Wild Animals Face Mass Extinction By 2030,FAKE,A person,False,human
+25,Zebra Migration Arrives In Kenya Two Months Early,FAKE,AI language model,False,ai
+26,Massive Spherical Space Object Disturbed NASA's Satellite H1,FAKE,A person,False,human
+27,Divers In The Philippines Feel Strong Earthquake While Underwater,REAL,AI language model,True,ai
+28,Deer Rescued After Literally Being Caught In A Head Light,REAL,A person,True,human
+29,Solar-powered Pipe desalinates 1.5 billion gallons of drinking water a year for California,FAKE,A person,False,human
+30,"With Fewer Than 50 Left On Earth, Asiatic Cheetahs Are Fast Sprinting Toward Extinction",REAL,A person,True,human
+31,Finnish Puzzle Game Earns More Than The Country's Forestry Industry,FAKE,AI language model,False,ai
+32,ATM Makers Warn That Hackers Are Targeting Cash Machines,REAL,AI language model,True,ai
