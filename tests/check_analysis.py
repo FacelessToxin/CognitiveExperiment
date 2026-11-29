@@ -40,6 +40,50 @@ assert data[["truth_correct", "author_correct", "both_correct"]].sum().tolist() 
 assert a.accuracy(data).answered.tolist() == [n_pairs, n_pairs, n_pairs]
 pd.testing.assert_frame_equal(a.coinflip_reference(data, 100)[0], a.coinflip_reference(data, 100)[0])
 
+# Five successes out of five gives .0625 two-sided, versus .03125 one-sided.
+# A balanced origin result has p=1; missing answers have different denominators.
+toy = pd.DataFrame({
+    "truth_correct": pd.Series([1, 1, 1, 1, 1, pd.NA], dtype="Int64"),
+    "author_correct": pd.Series([0, 0, 1, 1, pd.NA, pd.NA], dtype="Int64"),
+})
+exact = a.binomial_tests(toy).set_index("task")
+assert exact.loc["Truth", ["correct", "answered"]].tolist() == [5, 5]
+assert exact.loc["Truth", "p_value"] == .0625
+assert exact.loc["Authorship", ["correct", "answered"]].tolist() == [2, 4]
+assert exact.loc["Authorship", "p_value"] == 1
+toy["truth_correct"] = 1 - toy.truth_correct
+assert a.binomial_tests(toy).set_index("task").loc["Truth", "p_value"] == .0625
+toy["truth_correct"] = pd.NA
+try:
+    a.binomial_tests(toy)
+except ValueError as error:
+    assert "No answered judgments for Truth" in str(error)
+else:
+    raise AssertionError("An empty binomial sample was not rejected.")
+
+# Strictly above 80%, both options, missing answers, ties, and unanswered tasks.
+habit_data = pd.DataFrame({
+    "participant_id": ["A"] * 5 + ["B"] * 5 + ["C"] * 2 + ["D"],
+    "credible": pd.Series([1, 1, 1, 1, 0, 1, 1, 1, 1, pd.NA, 0, 1, pd.NA], dtype="Int64"),
+    "perceived_ai": pd.Series([0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, pd.NA], dtype="Int64"),
+})
+habits = a.answering_tendencies(habit_data).set_index(["participant_id", "task"])
+assert not habits.loc[("A", "Veracity"), "flagged"]  # 4/5 is exactly 80%.
+assert habits.loc[("A", "Origin"), "flagged"]
+assert habits.loc[("A", "Origin"), "option"] == "Human/journalist"
+assert habits.loc[("B", "Veracity"), "flagged"]
+assert habits.loc[("B", "Veracity"), ["chosen", "answered"]].tolist() == [4, 4]
+assert not habits.loc[("B", "Origin"), "flagged"]
+assert habits.loc[("C", "Veracity"), "option"] == "Equal split"
+assert not habits.loc[("C", "Veracity"), "flagged"]
+assert habits.loc[("D", "Origin"), "answered"] == 0
+assert not habits.loc[("D", "Origin"), "flagged"]
+flipped = habit_data.assign(credible=1-habit_data.credible, perceived_ai=1-habit_data.perceived_ai)
+flipped_habits = a.answering_tendencies(flipped).set_index(["participant_id", "task"])
+pd.testing.assert_series_equal(habits.flagged, flipped_habits.flagged)
+assert flipped_habits.loc[("B", "Veracity"), "option"] == "False/misinformation"
+assert flipped_habits.loc[("A", "Origin"), "option"] == "AI"
+
 with tempfile.TemporaryDirectory(prefix="analysis-check-", dir=ROOT / "tests") as name:
     fixture = Path(name)
     (fixture / "answer_key.csv").write_bytes((a.DATA_DIR / "answer_key.csv").read_bytes())
@@ -57,6 +101,7 @@ with tempfile.TemporaryDirectory(prefix="analysis-check-", dir=ROOT / "tests") a
     assert pd.isna(first.truth_correct) and pd.isna(first.both_correct)
     assert not pd.isna(first.author_correct)
     assert a.accuracy(partial).answered.tolist() == [n_pairs-1, n_pairs-1, n_pairs-2]
+    assert a.binomial_tests(partial).answered.tolist() == [n_pairs-1, n_pairs-1]
     # Models must use each outcome's answered rows, preserving the original table.
     model = a.fit_model(partial, "truth_correct")
     assert model.analysis_n == n_pairs-1 and len(partial) == n_pairs
@@ -84,3 +129,5 @@ with tempfile.TemporaryDirectory(prefix="analysis-check-", dir=ROOT / "tests") a
 
 print(f"Passed: all {n_pairs} assignments and scores, total scores, reproducible guessing,")
 print("missing-answer denominators/model exclusion, unknown-answer rejection, and duplicate-key rejection.")
+print("Exact binomial tests: known two-sided probabilities, symmetry, missing answers, and empty samples.")
+print("Answering tendencies: strict 80% threshold, both options, missing answers, ties, and empty tasks.")

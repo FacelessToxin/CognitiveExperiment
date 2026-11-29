@@ -4,6 +4,7 @@ import csv
 from pathlib import Path
 import numpy as np
 import pandas as pd
+from scipy.stats import binomtest
 from statsmodels.genmod.bayes_mixed_glm import BinomialBayesMixedGLM
 
 ROOT = Path(__file__).resolve().parent
@@ -89,6 +90,44 @@ def accuracy(data, by=()):
     return long.groupby(by + ["task"], observed=True, sort=False)["correct"].agg(
         correct="sum", answered="count", accuracy="mean"
     ).reset_index()
+
+
+def answering_tendencies(data, threshold=.8):
+    """Describe each person's dominant raw answer; flag a strictly greater share."""
+    rows = []
+    tasks = [("credible", "Veracity", ["False/misinformation", "True/credible"]),
+             ("perceived_ai", "Origin", ["Human/journalist", "AI"])]
+    for participant, frame in data.groupby("participant_id", sort=True):
+        for column, task, labels in tasks:
+            answers = frame[column].dropna()
+            n = len(answers)
+            if n:
+                counts = answers.value_counts()
+                k = int(counts.max())
+                modes = counts.loc[counts.eq(k)].index
+                option = labels[int(modes[0])] if len(modes) == 1 else "Equal split"
+                proportion = k / n
+            else:
+                k, option, proportion = 0, "No answers", np.nan
+            rows.append({"participant_id": participant, "task": task, "option": option,
+                         "chosen": k, "answered": n, "proportion": proportion,
+                         "flagged": n > 0 and proportion > threshold})
+    return pd.DataFrame(rows)
+
+
+def binomial_tests(data):
+    """Exact two-sided tests against 50%; assumes independent judgments."""
+    rows = []
+    for column, task in list(TASKS.items())[:2]:
+        answers = data[column].dropna()
+        n = len(answers)
+        if not n:
+            raise ValueError(f"No answered judgments for {task}.")
+        k = int(answers.sum())
+        result = binomtest(k, n, p=.5, alternative="two-sided")
+        rows.append({"task": task, "correct": k, "answered": n,
+                     "accuracy": k / n, "p_value": result.pvalue})
+    return pd.DataFrame(rows)
 
 
 def coinflip_reference(data, draws=20000, seed=20261117):
